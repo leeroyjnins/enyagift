@@ -7,17 +7,21 @@ document.addEventListener('DOMContentLoaded', () => {
         music.play().then(() => {
             console.log("Music started playing");
             // Remove event listeners if playback succeeds
-            document.removeEventListener('click', playMusic);
-            document.removeEventListener('touchstart', playMusic);
+            window.removeEventListener('click', playMusic);
+            window.removeEventListener('touchstart', playMusic);
+            window.removeEventListener('pointerdown', playMusic);
+            window.removeEventListener('keydown', playMusic);
         }).catch(error => {
-            console.log("Autoplay blocked, waiting for interaction:", error);
+            console.log("Autoplay blocked or failed, waiting for interaction:", error);
         });
     };
 
     // Browsers often block autoplay without interaction.
-    // Adding listeners for the first user interaction to start the music.
-    document.addEventListener('click', playMusic, { once: true });
-    document.addEventListener('touchstart', playMusic, { once: true });
+    // Adding listeners for various user interactions to start the music.
+    window.addEventListener('click', playMusic);
+    window.addEventListener('touchstart', playMusic);
+    window.addEventListener('pointerdown', playMusic);
+    window.addEventListener('keydown', playMusic);
 
     // Initial attempt
     playMusic();
