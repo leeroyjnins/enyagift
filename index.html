@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape">
+    <title>BellSpell</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="landscape-warning">
+        <p>Please rotate your device to landscape mode for the best experience.</p>
+    </div>
+
+    <main id="app">
+        <div id="pages-container">
+            <!-- First Page -->
+            <section id="page-1" class="page">
+                <div class="content-wrapper">
+                    <div class="main-container">
+                        <img src="screen.png" alt="Main Screen" class="screen-image">
+                        <img src="haha.svg" alt="Overlay" class="haha-overlay">
+                    </div>
+
+                    <button id="start-button" class="next-button">
+                        <img src="button.png" alt="Start">
+                    </button>
+                </div>
+            </section>
+
+            <!-- Second Page -->
+            <section id="page-2" class="page">
+                <div class="content-wrapper second-page-content">
+                    <img src="screen2.png" alt="Celebration" class="screen2-image">
+                    
+                    <img src="happy.png" alt="Happy" class="side-text happy-text">
+                    <img src="bday.png" alt="Birthday" class="side-text bday-text">
+                    <img src="frme.png" alt="From Kench" class="signature-graphic">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <audio id="bg-music" loop>
+        <source src="chrono.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

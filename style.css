@@ -1,0 +1,184 @@
+:root {
+    --primary-bg: #f5f5f5;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--primary-bg);
+}
+
+body {
+    background-image: url('BGtextured.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#landscape-warning {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (orientation: portrait) {
+    #landscape-warning {
+        display: flex;
+    }
+
+    #app {
+        display: none;
+    }
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+#pages-container {
+    width: 100%;
+    height: 200%;
+    /* Two pages high */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.page {
+    width: 100%;
+    height: 50%;
+    /* Each page is 50% of the 200% height container */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.content-wrapper {
+    position: relative;
+    width: 100vh;
+    /* Increased size significantly */
+    max-width: 98%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen-image {
+    width: 110%;
+    /* Larger static graphic */
+    height: auto;
+    display: block;
+}
+
+.haha-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45%;
+    /* Slightly larger overlay */
+    pointer-events: none;
+}
+
+.next-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease;
+    outline: none;
+}
+
+.next-button img {
+    height: 70px;
+    /* Larger button */
+    width: auto;
+    display: block;
+}
+
+/* Second Page Styles */
+.second-page-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+}
+
+.screen2-image {
+    height: 90vh;
+    width: auto;
+    display: block;
+    z-index: 5;
+}
+
+.signature-graphic {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    height: 12vh;
+    width: auto;
+    z-index: 10;
+}
+
+.side-text {
+    position: absolute;
+    height: 8vh;
+    width: auto;
+}
+
+.happy-text {
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.bday-text {
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Landscape specific tweaks */
+@media (max-aspect-ratio: 16/9) {
+    .content-wrapper {
+        width: 90vw;
+    }
+}
